@@ -17,11 +17,7 @@ export default function ContactPage() {
       </p>
       {CONTACT_EMAIL ? (
         <p>
-          Email{" "}
-          <a href={`mailto:${CONTACT_EMAIL}`} className="font-medium text-emerald-800 underline underline-offset-2">
-            {CONTACT_EMAIL}
-          </a>
-          . Include the page address so we can find what you mean.
+          Email <a href={`mailto:${CONTACT_EMAIL}`} className="font-medium text-emerald-800 underline underline-offset-2">{CONTACT_EMAIL}</a>. Include the page address so we can find what you mean.
         </p>
       ) : (
         <p>

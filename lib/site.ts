@@ -1,11 +1,8 @@
 export const SITE_URL = "https://www.yourlongevityscore.com";
 export const ADSENSE_PUBLISHER_ID = "ca-pub-3402607606226196";
 
-/**
- * Monitored public inbox for corrections, privacy requests, and partnerships.
- * Leave this empty until an address is ready. Do not publish a guessed address.
- */
-export const CONTACT_EMAIL = "";
+/** Public inbox for corrections, privacy requests, and partnerships. */
+export const CONTACT_EMAIL = "info@yourlongevityscore.com";
 
 export const SOCIAL_LINKS = [
   { label: "Facebook", href: "https://facebook.com/yourlongevityscore" },

@@ -22,10 +22,11 @@ export default function PrivacyPage() {
         {CONTACT_EMAIL ? (
           <>
             {" "}
-            or by email at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+            or by email at <a href={`mailto:${CONTACT_EMAIL}`} className="font-medium text-emerald-800 underline underline-offset-2">{CONTACT_EMAIL}</a>.
           </>
-        ) : null}
-        .
+        ) : (
+          "."
+        )}
       </p>
       <h2>Information you enter</h2>
       <p>
