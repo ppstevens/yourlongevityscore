@@ -1,56 +1,44 @@
-import type { MetadataRoute } from 'next';
+import type { MetadataRoute } from "next";
+import { ARTICLES } from "@/lib/articles";
+import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = 'https://www.yourlongevityscore.com';
+  const base = SITE_URL;
+  const published = new Date("2026-12-13T00:00:00Z");
+
+  const guides = [
+    "/vo2-estimator",
+    "/vo2-max-longevity",
+    "/improve-vo2-max-after-50",
+    "/improve-biological-age",
+    "/best-sleep-habits-biological-age",
+    "/protein-muscle-longevity-after-50",
+    "/supplement-guide",
+    ...ARTICLES.map((article) => `/${article.slug}`),
+  ];
+
+  const trust = ["/about", "/articles", "/privacy", "/terms", "/contact"];
+
+  const featured = new Set<string>(["/vo2-estimator", ...ARTICLES.map((article) => `/${article.slug}`)]);
 
   return [
     {
-      url: `${base}/`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
+      url: base,
+      lastModified: published,
+      changeFrequency: "weekly",
       priority: 1,
     },
-    {
-      url: `${base}/vo2-estimator`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${base}/vo2-max-longevity`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${base}/improve-vo2-max-after-50`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${base}/improve-biological-age`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${base}/best-sleep-habits-biological-age`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${base}/protein-muscle-longevity-after-50`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${base}/supplement-guide`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
+    ...guides.map((path) => ({
+      url: `${base}${path}`,
+      lastModified: published,
+      changeFrequency: "monthly" as const,
+      priority: featured.has(path) ? 0.8 : 0.7,
+    })),
+    ...trust.map((path) => ({
+      url: `${base}${path}`,
+      lastModified: published,
+      changeFrequency: "yearly" as const,
+      priority: path === "/articles" ? 0.8 : 0.4,
+    })),
   ];
 }

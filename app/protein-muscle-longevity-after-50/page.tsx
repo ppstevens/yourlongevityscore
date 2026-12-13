@@ -1,4 +1,6 @@
+import Link from 'next/link';
 import type { Metadata } from 'next';
+import RelatedGuides from '@/components/RelatedGuides';
 
 export const metadata: Metadata = {
   title: "Protein, Muscle, and Longevity After 50 | Practical Guide",
@@ -139,14 +141,14 @@ export default function ProteinMuscleLongevityPage() {
 
         {/* CTAs */}
         <div className="grid md:grid-cols-2 gap-6 mb-16">
-          <a
+          <Link
             href="/"
             className="block bg-white border border-green-100 rounded-3xl p-8 hover:border-green-300 transition text-center"
           >
             <div className="text-3xl mb-3">🧬</div>
             <h3 className="text-xl font-semibold mb-2">Calculate Longevity Score</h3>
             <p className="text-gray-600 text-sm">See how nutrition and training habits affect your score.</p>
-          </a>
+          </Link>
           <a
             href="/improve-biological-age"
             className="block bg-white border border-green-100 rounded-3xl p-8 hover:border-green-300 transition text-center"
@@ -157,13 +159,21 @@ export default function ProteinMuscleLongevityPage() {
           </a>
         </div>
 
+        <RelatedGuides
+          links={[
+            { href: "/strength-training-after-50-minimum-dose", title: "Strength Training After 50", description: "The training half of the protein-and-muscle equation." },
+            { href: "/balance-fall-prevention-after-50", title: "Balance and Fall Prevention", description: "Muscle only helps if you can use it when you stumble." },
+            { href: "/improve-biological-age", title: "How to Improve Biological Age", description: "How protein fits the rest of the week." },
+          ]}
+        />
+
         <div className="text-center">
-          <a
+          <Link
             href="/"
             className="inline-block border border-gray-300 text-gray-700 px-8 py-3 rounded-2xl hover:bg-gray-50 transition"
           >
             ← Back to Dashboard
-          </a>
+          </Link>
         </div>
       </div>
     </div>

@@ -1,4 +1,6 @@
+import Link from 'next/link';
 import type { Metadata } from 'next';
+import RelatedGuides from '@/components/RelatedGuides';
 
 export const metadata: Metadata = {
   title: "VO2 Max and Longevity | Why Cardiovascular Fitness Predicts Healthy Aging",
@@ -109,22 +111,31 @@ export default function VO2MaxLongevityPage() {
           <a href="/vo2-estimator" className="block bg-white border border-green-100 rounded-3xl p-8 hover:border-green-300 transition text-center">
             <div className="text-3xl mb-3">📈</div>
             <h3 className="text-xl font-semibold mb-2">Estimate Your VO2 Max</h3>
-            <p className="text-gray-600 text-sm">Use our free estimator based on distance and time.</p>
+            <p className="text-gray-600 text-sm">Use the free Cooper 12-minute test.</p>
           </a>
-          <a href="/" className="block bg-white border border-green-100 rounded-3xl p-8 hover:border-green-300 transition text-center">
+          <Link href="/" className="block bg-white border border-green-100 rounded-3xl p-8 hover:border-green-300 transition text-center">
             <div className="text-3xl mb-3">🧬</div>
             <h3 className="text-xl font-semibold mb-2">Calculate Longevity Score</h3>
             <p className="text-gray-600 text-sm">See how VO2 Max affects your overall biological age.</p>
-          </a>
+          </Link>
         </div>
 
+        <RelatedGuides
+          links={[
+            { href: "/vo2-estimator", title: "VO2 Max Estimator", description: "Cooper 12-minute field test with the equation written out." },
+            { href: "/improve-vo2-max-after-50", title: "Improve VO2 Max After 50", description: "Zone 2, intervals, strength, and recovery." },
+            { href: "/resting-heart-rate-hrv-after-50", title: "Resting Heart Rate and HRV", description: "What a lower morning heart rate usually means." },
+            { href: "/articles", title: "All guides", description: "Strength, balance, blood markers, sleep, and protein." },
+          ]}
+        />
+
         <div className="text-center">
-          <a
+          <Link
             href="/"
             className="inline-block border border-gray-300 text-gray-700 px-8 py-3 rounded-2xl hover:bg-gray-50 transition"
           >
             ← Back to Dashboard
-          </a>
+          </Link>
         </div>
       </div>
     </div>

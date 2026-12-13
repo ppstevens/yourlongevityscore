@@ -1,3 +1,4 @@
+import Link from 'next/link';
 export default function SupplementGuide() {
   return (
     <div className="min-h-screen bg-linear-to-br from-slate-50 via-white to-emerald-50 py-16 px-6">
@@ -78,9 +79,9 @@ export default function SupplementGuide() {
         </div>
 
         <div className="mt-20 text-center">
-          <a href="/" className="inline-block bg-green-600 text-white px-10 py-4 rounded-2xl font-semibold hover:bg-green-700 transition">
+          <Link href="/" className="inline-block bg-green-600 text-white px-10 py-4 rounded-2xl font-semibold hover:bg-green-700 transition">
             ← Back to Longevity Score Dashboard
-          </a>
+          </Link>
         </div>
       </div>
     </div>

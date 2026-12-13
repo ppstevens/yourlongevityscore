@@ -11,8 +11,8 @@ export async function GET(req: NextRequest) {
   const restingHR = parseInt(searchParams.get('restingHR') || '65');
 
   // Longevity Score (0-100)
-  let sleepScore = Math.min(28, Math.max(8, Math.round(8 + (sleepHours - 4) * 4)));
-  let exerciseScore = Math.min(32, 4 + exerciseDays * 4);
+  const sleepScore = Math.min(28, Math.max(8, Math.round(8 + (sleepHours - 4) * 4)));
+  const exerciseScore = Math.min(32, 4 + exerciseDays * 4);
   
   let nutritionScore = 24;
   if (nutritionQuality === 'high junk') nutritionScore = 4;

@@ -1,4 +1,6 @@
+import Link from 'next/link';
 import type { Metadata } from 'next';
+import RelatedGuides from '@/components/RelatedGuides';
 
 export const metadata: Metadata = {
   title: "Best Longevity Supplements 2026 | Science-Backed Guide",
@@ -149,6 +151,14 @@ export default function SupplementGuidePage() {
           </p>
         </div>
 
+        <RelatedGuides
+          links={[
+            { href: "/blood-markers-longevity-after-50", title: "Blood Markers After 50", description: "Which labs to discuss before adding supplements." },
+            { href: "/protein-muscle-longevity-after-50", title: "Protein and Muscle After 50", description: "Food comes before powders." },
+            { href: "/improve-biological-age", title: "How to Improve Biological Age", description: "Sleep, training, and nutrition still do the heavy lifting." },
+          ]}
+        />
+
         <div className="text-center space-y-4">
           <a
             href="/market"
@@ -157,12 +167,12 @@ export default function SupplementGuidePage() {
             Shop Longevity Supplements →
           </a>
           <div>
-            <a
+            <Link
               href="/"
               className="inline-block border border-gray-300 text-gray-700 px-8 py-3 rounded-2xl hover:bg-gray-50 transition"
             >
               ← Back to Dashboard
-            </a>
+            </Link>
           </div>
         </div>
       </div>

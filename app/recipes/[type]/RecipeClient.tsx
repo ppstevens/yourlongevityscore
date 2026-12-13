@@ -1,7 +1,8 @@
 'use client';
+import Link from 'next/link';
 
 export default function RecipeClient({ type }: { type: string }) {
-  const recipes: any = {
+  const recipes: Record<string, { name: string; time: string; ingredients: string[]; instructions: string }> = {
     breakfast: { 
       name: "High-Protein Greek Yogurt Bowl", 
       time: "5 minutes", 
@@ -33,7 +34,7 @@ export default function RecipeClient({ type }: { type: string }) {
   return (
     <div className="min-h-screen bg-linear-to-br from-slate-50 via-white to-emerald-50 py-16 px-6">
       <div className="max-w-3xl mx-auto">
-        <a href="/" className="text-green-600 hover:underline mb-8 inline-block">← Back to Dashboard</a>
+        <Link href="/" className="text-green-600 hover:underline mb-8 inline-block">← Back to Dashboard</Link>
         
         <h1 className="text-5xl font-bold mb-4">{recipe.name}</h1>
         <p className="text-xl text-gray-600 mb-12">Prep time: {recipe.time}</p>

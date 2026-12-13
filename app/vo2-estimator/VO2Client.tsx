@@ -1,95 +1,117 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
+import { useState } from "react";
+import { METERS_PER_MILE, cooperVo2FromMeters } from "@/lib/cooper";
+
+type Unit = "miles" | "meters";
 
 export default function VO2Estimator() {
-  const [distance, setDistance] = useState(3.0); // miles
-  const [timeMinutes, setTimeMinutes] = useState(25);
-  const [useMiles, setUseMiles] = useState(true);
-  const [vo2Result, setVo2Result] = useState<number | null>(null);
+  const [unit, setUnit] = useState<Unit>("miles");
+  const [distanceInput, setDistanceInput] = useState("1.5");
+  const [result, setResult] = useState<{ vo2: number; meters: number } | null>(null);
+  const [message, setMessage] = useState<string | null>(null);
+
+  const switchUnit = (next: Unit) => {
+    if (next === unit) return;
+    const current = Number.parseFloat(distanceInput);
+    if (Number.isFinite(current)) {
+      const meters = unit === "miles" ? current * METERS_PER_MILE : current;
+      const converted = next === "miles" ? meters / METERS_PER_MILE : meters;
+      setDistanceInput(next === "miles" ? converted.toFixed(3) : Math.round(converted).toString());
+    }
+    setUnit(next);
+    setResult(null);
+    setMessage(null);
+  };
 
   const calculateVO2 = () => {
-    let distanceInMeters = distance;
-
-    if (useMiles) {
-      distanceInMeters = distance * 1609.34; // miles to meters
+    const value = Number.parseFloat(distanceInput);
+    if (!Number.isFinite(value) || value <= 0) {
+      setResult(null);
+      setMessage("Enter a distance greater than zero.");
+      return;
     }
 
-    // More accurate Cooper Test approximation
-    const timeInSeconds = timeMinutes * 60;
-    const speedMPS = distanceInMeters / timeInSeconds;
-    
-    // VO2 Max estimate (ml/kg/min) - simplified Cooper formula
-    const vo2 = (distanceInMeters / 1000) * 18.4 + 3.5; // Adjusted for better realism
+    const meters = unit === "miles" ? value * METERS_PER_MILE : value;
+    if (meters <= 504.9) {
+      setResult(null);
+      setMessage(
+        "That distance is too short for the Cooper equation, which subtracts 504.9 meters before dividing. Cover more ground in the 12 minutes and try again.",
+      );
+      return;
+    }
 
-    setVo2Result(Math.round(Math.max(15, vo2)));
+    setMessage(null);
+    setResult({ vo2: cooperVo2FromMeters(meters), meters });
   };
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-slate-50 via-white to-emerald-50 py-16 px-6">
-      <div className="max-w-2xl mx-auto">
-        <h1 className="text-5xl font-bold tracking-tighter text-center mb-2">Cooper 12-Minute Run Test</h1>
-        <p className="text-center text-gray-600 mb-12">Estimate your VO2 Max (Cardiovascular Fitness)</p>
+    <div className="rounded-3xl bg-white p-8 shadow-2xl md:p-12">
+      <div className="mb-8 flex justify-center gap-4">
+        <button
+          type="button"
+          onClick={() => switchUnit("miles")}
+          className={`rounded-xl px-6 py-2 ${unit === "miles" ? "bg-green-600 text-white" : "bg-gray-100"}`}
+        >
+          Miles
+        </button>
+        <button
+          type="button"
+          onClick={() => switchUnit("meters")}
+          className={`rounded-xl px-6 py-2 ${unit === "meters" ? "bg-green-600 text-white" : "bg-gray-100"}`}
+        >
+          Meters
+        </button>
+      </div>
 
-        <div className="bg-white rounded-3xl shadow-2xl p-12">
-          <div className="flex justify-center gap-4 mb-8">
-            <button onClick={() => setUseMiles(true)} className={`px-6 py-2 rounded-xl ${useMiles ? 'bg-green-600 text-white' : 'bg-gray-100'}`}>
-              Miles
-            </button>
-            <button onClick={() => setUseMiles(false)} className={`px-6 py-2 rounded-xl ${!useMiles ? 'bg-green-600 text-white' : 'bg-gray-100'}`}>
-              Meters
-            </button>
-          </div>
-
-          <div className="space-y-8">
-            <div>
-              <label className="block text-lg font-medium mb-3">
-                Distance {useMiles ? "(miles)" : "(meters)"}
-              </label>
-              <input 
-                type="number" 
-                value={distance} 
-                onChange={(e) => setDistance(parseFloat(e.target.value) || 0)} 
-                className="w-full text-6xl font-light text-center py-8 border border-gray-200 rounded-3xl"
-                step={useMiles ? "0.1" : "10"}
-              />
-            </div>
-
-            <div>
-              <label className="block text-lg font-medium mb-3">Time (minutes)</label>
-              <input 
-                type="number" 
-                value={timeMinutes} 
-                onChange={(e) => setTimeMinutes(parseFloat(e.target.value) || 0)} 
-                className="w-full text-6xl font-light text-center py-8 border border-gray-200 rounded-3xl"
-              />
-            </div>
-
-            <button 
-              onClick={calculateVO2}
-              className="w-full py-8 text-2xl font-semibold bg-green-600 text-white rounded-3xl hover:brightness-110 transition"
-            >
-              Calculate VO2 Max
-            </button>
-
-            {vo2Result && (
-              <div className="text-center mt-8 p-8 bg-green-50 rounded-3xl">
-                <div className="text-6xl font-bold text-green-600">{vo2Result}</div>
-                <p className="text-xl text-gray-600">mL/kg/min</p>
-                <p className="text-sm text-gray-500 mt-4">Your estimated VO2 Max</p>
-              </div>
-            )}
-          </div>
+      <div className="space-y-8">
+        <div>
+          <label htmlFor="cooper-distance" className="mb-3 block text-lg font-medium">
+            Distance covered in 12 minutes ({unit})
+          </label>
+          <input
+            id="cooper-distance"
+            type="number"
+            inputMode="decimal"
+            value={distanceInput}
+            onChange={(event) => {
+              setDistanceInput(event.target.value);
+              setResult(null);
+            }}
+            className="w-full rounded-3xl border border-gray-200 py-8 text-center text-5xl font-light md:text-6xl"
+            step={unit === "miles" ? "0.01" : "1"}
+            min="0"
+          />
         </div>
-              {/* Back to Dashboard Button */}
-        <div className="mt-16 text-center">
-          <a 
-            href="/" 
-            className="inline-block bg-green-600 text-white px-10 py-4 rounded-2xl font-semibold hover:bg-green-700 transition"
-          >
-            ← Back to Longevity Score Dashboard
-          </a>
-        </div>
+
+        <p className="text-center text-sm leading-relaxed text-gray-500">
+          Cooper equation: VO2 max = (meters − 504.9) / 44.73. The test is always 12 minutes, so time is not a separate input.
+        </p>
+
+        <button
+          type="button"
+          onClick={calculateVO2}
+          className="w-full rounded-3xl bg-green-600 py-6 text-2xl font-semibold text-white transition hover:brightness-110"
+        >
+          Calculate VO2 Max
+        </button>
+
+        {message ? <p className="rounded-2xl bg-amber-50 p-4 text-center text-amber-950">{message}</p> : null}
+
+        {result ? (
+          <div className="mt-2 rounded-3xl bg-green-50 p-8 text-center">
+            <div className="text-6xl font-bold text-green-600">{result.vo2.toFixed(1)}</div>
+            <p className="text-xl text-gray-600">mL/kg/min</p>
+            <p className="mt-4 text-sm text-gray-500">
+              Estimated from {Math.round(result.meters).toLocaleString("en-US")} meters in 12 minutes.
+            </p>
+            {result.vo2 > 75 ? (
+              <p className="mt-3 text-sm text-gray-600">
+                That is an elite result. Confirm the unit and that the distance was covered in 12 minutes, not a longer run.
+              </p>
+            ) : null}
+          </div>
+        ) : null}
       </div>
     </div>
   );
