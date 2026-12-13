@@ -1,4 +1,6 @@
+import Link from 'next/link';
 import type { Metadata } from 'next';
+import RelatedGuides from '@/components/RelatedGuides';
 
 export const metadata: Metadata = {
   title: "How to Improve Your Biological Age | Practical Longevity Guide",
@@ -92,21 +94,30 @@ export default function ImproveBiologicalAgePage() {
           <p className="text-lg text-gray-700 mb-6">
             Ready to measure your current biological age?
           </p>
-          <a
+          <Link
             href="/"
             className="inline-block bg-green-600 text-white px-10 py-4 rounded-2xl font-semibold hover:bg-green-700 transition"
           >
             Calculate Your Longevity Score
-          </a>
+          </Link>
         </div>
 
+        <RelatedGuides
+          links={[
+            { href: "/blood-markers-longevity-after-50", title: "Blood Markers After 50", description: "ApoB, Lp(a), HbA1c, and what to ask your doctor." },
+            { href: "/best-sleep-habits-biological-age", title: "Best Sleep Habits", description: "The recovery habit with the widest effect." },
+            { href: "/strength-training-after-50-minimum-dose", title: "Strength Training After 50", description: "The minimum dose that still protects muscle." },
+            { href: "/articles", title: "All guides", description: "The full library, including VO2 max and protein." },
+          ]}
+        />
+
         <div className="text-center">
-          <a
+          <Link
             href="/"
             className="inline-block border border-gray-300 text-gray-700 px-8 py-3 rounded-2xl hover:bg-gray-50 transition"
           >
             ← Back to Dashboard
-          </a>
+          </Link>
         </div>
       </div>
     </div>

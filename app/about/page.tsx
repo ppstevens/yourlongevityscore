@@ -1,8 +1,12 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'About Your Longevity Score',
-  description: 'Learn how the free Longevity Score and biological age calculator works, who it is for, and the educational purpose of the site.',
+  title: { absolute: 'About Your Longevity Score' },
+  description: 'Learn how the free Longevity Score and biological age calculator works, who publishes it, and how the educational guides are edited.',
+  alternates: {
+    canonical: 'https://www.yourlongevityscore.com/about',
+  },
 };
 
 export default function AboutPage() {
@@ -41,19 +45,29 @@ export default function AboutPage() {
             Some pages may contain affiliate links to products related to recovery, nutrition, or longevity. If you purchase through those links, the site may earn a commission at no extra cost to you. Product mentions are chosen for relevance to the topics covered; they are not medical recommendations.
           </p>
 
+          <h2>How the Guides Are Edited</h2>
+          <p>
+            Longer articles name the studies and guidelines they rely on and are written in plain language for adults over 50. They are edited by Your Longevity Score. They are not a medical review and they do not replace advice from your own clinician. The VO2 estimator uses the Cooper 12-minute equation, which is written out on that page. The longevity score is a lifestyle estimate, not an epigenetic clock.
+          </p>
+
           <h2>Important Medical Disclaimer</h2>
           <p>
             Everything on this site is for educational and informational purposes only. It is not a substitute for professional medical advice, diagnosis, or treatment. Always consult a qualified healthcare provider before making changes to exercise, diet, or supplements, especially if you have a medical condition.
           </p>
+
+          <h2>Policies and Contact</h2>
+          <p>
+            Read the <Link href="/privacy" className="text-emerald-800 underline">privacy policy</Link>, the <Link href="/terms" className="text-emerald-800 underline">terms of use</Link>, and the <Link href="/contact" className="text-emerald-800 underline">contact page</Link>. The full library is on the <Link href="/articles" className="text-emerald-800 underline">guides index</Link>.
+          </p>
         </div>
 
         <div className="mt-12 text-center">
-          <a
+          <Link
             href="/"
             className="inline-block bg-green-600 text-white px-10 py-4 rounded-2xl font-semibold hover:bg-green-700 transition"
           >
             ← Back to Longevity Score Calculator
-          </a>
+          </Link>
         </div>
       </div>
     </div>

@@ -1,6 +1,5 @@
 'use client';
-
-import { use } from 'react';
+import Link from 'next/link';
 
 export default function ExerciseClient({ id }: { id: string }) {
   const planId = parseInt(id);
@@ -40,7 +39,7 @@ export default function ExerciseClient({ id }: { id: string }) {
   return (
     <div className="min-h-screen bg-linear-to-br from-slate-50 via-white to-emerald-50 py-16 px-6">
       <div className="max-w-3xl mx-auto">
-        <a href="/" className="text-green-600 hover:underline mb-8 inline-block">← Back to Dashboard</a>
+        <Link href="/" className="text-green-600 hover:underline mb-8 inline-block">← Back to Dashboard</Link>
         
         <h1 className="text-5xl font-bold mb-6">{plan.title}</h1>
         <p className="text-xl text-gray-600 mb-10">{plan.description}</p>

@@ -15,18 +15,20 @@ export async function GET(req: NextRequest) {
       `https://api.nal.usda.gov/fdc/v1/foods/search?api_key=${USDA_API_KEY}&query=${encodeURIComponent(query)}&pageSize=5`
     );
 
-    const data = await response.json();
+    const data = (await response.json()) as {
+      foods?: { description?: string; foodNutrients?: { nutrientName?: string; value?: number }[] }[];
+    };
 
     return NextResponse.json({
-      foods: data.foods?.map((food: any) => ({
+      foods: data.foods?.map((food) => ({
         name: food.description,
-        calories: food.foodNutrients?.find((n: any) => n.nutrientName === "Energy")?.value || 0,
-        protein: food.foodNutrients?.find((n: any) => n.nutrientName.includes("Protein"))?.value || 0,
-        carbs: food.foodNutrients?.find((n: any) => n.nutrientName.includes("Carbohydrate"))?.value || 0,
-        fat: food.foodNutrients?.find((n: any) => n.nutrientName.includes("Total lipid"))?.value || 0,
+        calories: food.foodNutrients?.find((n) => n.nutrientName === "Energy")?.value || 0,
+        protein: food.foodNutrients?.find((n) => n.nutrientName?.includes("Protein"))?.value || 0,
+        carbs: food.foodNutrients?.find((n) => n.nutrientName?.includes("Carbohydrate"))?.value || 0,
+        fat: food.foodNutrients?.find((n) => n.nutrientName?.includes("Total lipid"))?.value || 0,
       })) || []
     });
-  } catch (error) {
+  } catch {
     return NextResponse.json({ error: "Failed to fetch USDA data" }, { status: 500 });
   }
 }

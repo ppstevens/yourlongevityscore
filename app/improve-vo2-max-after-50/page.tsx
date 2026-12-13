@@ -1,4 +1,6 @@
+import Link from 'next/link';
 import type { Metadata } from 'next';
+import RelatedGuides from '@/components/RelatedGuides';
 
 export const metadata: Metadata = {
   title: "How to Improve VO2 Max After 50 | Practical Training Guide",
@@ -163,17 +165,26 @@ export default function ImproveVO2MaxAfter50Page() {
           >
             <div className="text-3xl mb-3">📈</div>
             <h3 className="text-xl font-semibold mb-2">Estimate Your VO2 Max</h3>
-            <p className="text-gray-600 text-sm">Use the free estimator based on distance and time.</p>
+            <p className="text-gray-600 text-sm">Use the free Cooper 12-minute test.</p>
           </a>
-          <a
+          <Link
             href="/"
             className="block bg-white border border-green-100 rounded-3xl p-8 hover:border-green-300 transition text-center"
           >
             <div className="text-3xl mb-3">🧬</div>
             <h3 className="text-xl font-semibold mb-2">Calculate Longevity Score</h3>
             <p className="text-gray-600 text-sm">See how VO2 Max fits into your overall biological age.</p>
-          </a>
+          </Link>
         </div>
+
+        <RelatedGuides
+          links={[
+            { href: "/vo2-estimator", title: "VO2 Max Estimator", description: "Retest with the same 12-minute route every 8–12 weeks." },
+            { href: "/strength-training-after-50-minimum-dose", title: "Strength Training After 50", description: "Two short sessions that cover the whole body." },
+            { href: "/resting-heart-rate-hrv-after-50", title: "Resting Heart Rate and HRV", description: "Use morning numbers to judge recovery." },
+            { href: "/vo2-max-longevity", title: "VO2 Max and Longevity", description: "Why the number matters more than a single workout." },
+          ]}
+        />
 
         <div className="text-center space-y-4">
           <a
@@ -183,12 +194,12 @@ export default function ImproveVO2MaxAfter50Page() {
             Learn More About VO2 Max & Longevity
           </a>
           <div>
-            <a
+            <Link
               href="/"
               className="inline-block border border-gray-300 text-gray-700 px-8 py-3 rounded-2xl hover:bg-gray-50 transition"
             >
               ← Back to Dashboard
-            </a>
+            </Link>
           </div>
         </div>
       </div>

@@ -1,4 +1,5 @@
 'use client';
+import Link from 'next/link';
 
 export default function MarketPage() {
   const products = [
@@ -140,9 +141,9 @@ export default function MarketPage() {
         </div>
 
         <div className="mt-12 text-center">
-          <a href="/" className="inline-block bg-green-600 text-white px-10 py-4 rounded-2xl font-semibold hover:bg-green-700 transition">
+          <Link href="/" className="inline-block bg-green-600 text-white px-10 py-4 rounded-2xl font-semibold hover:bg-green-700 transition">
             ← Back to Longevity Score Dashboard
-          </a>
+          </Link>
         </div>
       </div>
     </div>
