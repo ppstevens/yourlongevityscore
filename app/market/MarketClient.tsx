@@ -125,6 +125,7 @@ export default function MarketPage() {
                   <a 
                     href={product.affiliateLink} 
                     target="_blank"
+                    rel="sponsored noopener noreferrer"
                     className="bg-green-600 hover:bg-green-700 text-white px-8 py-3.5 rounded-2xl font-medium transition"
                   >
                     Shop Now →
