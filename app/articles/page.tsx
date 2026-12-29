@@ -6,7 +6,7 @@ import { EXISTING_GUIDES } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Longevity Guides for Adults Over 50",
   description:
-    "Long-form guides on strength, balance, resting heart rate, blood markers, VO2 max, sleep, protein, and supplements from Your Longevity Score.",
+    "Long-form guides on strength, balance, zone 2 cardio, resting heart rate, blood markers, VO2 max, sleep, protein, and supplements from Your Longevity Score.",
   alternates: {
     canonical: "https://www.yourlongevityscore.com/articles",
   },
