@@ -623,7 +623,7 @@ export default function LongevityDashboard() {
 {/* Social Media Links */}
 <div className="mt-20 border-t border-gray-100 pt-12">
   <div className="flex justify-center gap-8">
-    <a href="https://facebook.com/yourlongevityscore" target="_blank" className="text-gray-600 hover:text-blue-600 transition">
+    <a href="https://www.facebook.com/profile.php?id=61591156899506" target="_blank" className="text-gray-600 hover:text-blue-600 transition">
       <span className="text-2xl">📘</span> Facebook
     </a>
     <a href="https://instagram.com/yourlongevityscore" target="_blank" className="text-gray-600 hover:text-pink-600 transition">
