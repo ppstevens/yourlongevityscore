@@ -143,6 +143,41 @@ export const ARTICLES: ArticleMeta[] = [
       },
     ],
   },
+  {
+    slug: "zone-2-cardio-explained",
+    title: "Zone 2 Cardio Explained: How to Find Your Zone Without a Lab",
+    description:
+      "A beginner guide to zone 2 training after 50: how to find your zone with the talk test, heart-rate formulas, and a watch, and how to fit 150 minutes into a real week.",
+    published: "2026-12-29",
+    file: "zone-2-cardio.md",
+    related: [
+      {
+        href: "/",
+        title: "Longevity Score Calculator",
+        description: "See how aerobic fitness and daily habits add up.",
+      },
+      {
+        href: "/vo2-estimator",
+        title: "VO2 Max Estimator",
+        description: "Turn a 12-minute walk or run into a fitness estimate.",
+      },
+      {
+        href: "/improve-vo2-max-after-50",
+        title: "How to Improve VO2 Max After 50",
+        description: "How zone 2 fits with intervals, strength, and recovery.",
+      },
+      {
+        href: "/vo2-max-longevity",
+        title: "VO2 Max and Longevity",
+        description: "Why cardiovascular fitness is worth protecting after 50.",
+      },
+      {
+        href: "/strength-training-after-50-minimum-dose",
+        title: "Strength Training After 50",
+        description: "Two short sessions to pair with your zone 2 days.",
+      },
+    ],
+  },
 ];
 
 export function getArticle(slug: string): ArticleMeta {
