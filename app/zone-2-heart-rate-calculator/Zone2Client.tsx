@@ -121,7 +121,7 @@ export default function Zone2Client() {
                 clearOutcome();
               }}
               placeholder="e.g. 70"
-              className="w-full rounded-3xl border border-gray-200 py-6 text-center text-4xl font-light"
+              className="w-full rounded-3xl border border-gray-200 py-6 text-center text-3xl font-light md:text-4xl"
               min="30"
               max="120"
               step="1"
@@ -141,8 +141,8 @@ export default function Zone2Client() {
                 setMaxHrInput(event.target.value);
                 clearOutcome();
               }}
-              placeholder="Tanaka estimate if blank"
-              className="w-full rounded-3xl border border-gray-200 py-6 text-center text-4xl font-light"
+              placeholder="e.g. 166"
+              className="w-full rounded-3xl border border-gray-200 py-6 text-center text-3xl font-light md:text-4xl"
               min="100"
               max="230"
               step="1"
@@ -158,7 +158,7 @@ export default function Zone2Client() {
         <button
           type="button"
           onClick={calculate}
-          className="w-full rounded-3xl bg-green-600 py-6 text-2xl font-semibold text-white transition hover:brightness-110"
+          className="w-full rounded-3xl bg-green-600 px-4 py-6 text-xl font-semibold text-white transition hover:brightness-110 sm:text-2xl"
         >
           Calculate Zone 2 Heart Rate
         </button>
@@ -167,11 +167,11 @@ export default function Zone2Client() {
 
         {result ? (
           <div className="mt-2 space-y-6">
-            <div className="rounded-3xl bg-green-50 p-8 text-center">
+            <div className="rounded-3xl bg-green-50 p-6 text-center sm:p-8">
               <p className="text-sm font-semibold uppercase tracking-wide text-emerald-800">
                 Primary range · {result.primaryMethod === "karvonen" ? "Karvonen heart-rate reserve" : "60–70% of max heart rate"}
               </p>
-              <div className="mt-3 text-6xl font-bold text-green-600">{formatRange(result.primaryRange)}</div>
+              <div className="mt-3 whitespace-nowrap text-4xl font-bold text-green-600 sm:text-5xl md:text-6xl">{formatRange(result.primaryRange)}</div>
               <p className="text-xl text-gray-600">beats per minute</p>
               <p className="mt-4 text-sm text-gray-500">
                 {result.primaryMethod === "karvonen"
