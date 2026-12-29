@@ -152,6 +152,11 @@ export const ARTICLES: ArticleMeta[] = [
     file: "zone-2-cardio.md",
     related: [
       {
+        href: "/zone-2-heart-rate-calculator",
+        title: "Zone 2 Heart Rate Calculator",
+        description: "Estimate a starting aerobic range from age, resting heart rate, and max heart rate.",
+      },
+      {
         href: "/",
         title: "Longevity Score Calculator",
         description: "See how aerobic fitness and daily habits add up.",
