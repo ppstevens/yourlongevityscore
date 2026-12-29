@@ -1,10 +1,17 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { getArticle, readArticleMarkdown, readingMinutes } from "@/lib/articles";
 import { Markdown } from "@/lib/markdown";
 import { SITE_URL } from "@/lib/site";
 import RelatedGuides from "@/components/RelatedGuides";
 
-export default function ArticleScreen({ slug }: { slug: string }) {
+export default function ArticleScreen({
+  slug,
+  cta,
+}: {
+  slug: string;
+  cta?: ReactNode;
+}) {
   const article = getArticle(slug);
   const markdown = readArticleMarkdown(article.file);
   const minutes = readingMinutes(markdown);
@@ -57,6 +64,7 @@ export default function ArticleScreen({ slug }: { slug: string }) {
           {" · "}
           {minutes} min read
         </p>
+        {cta}
         <Markdown source={markdown} />
         <RelatedGuides links={article.related} />
         <p className="mt-10 text-center">

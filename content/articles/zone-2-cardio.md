@@ -2,6 +2,8 @@ Most cardio advice for people over 50 is either too vague ("just walk more") or 
 
 You do not need a lab to start. This guide explains what zone 2 is, why it matters for longevity and VO2 max after 50, and how to find your zone with the talk test, simple heart-rate formulas, and a watch. Then it shows how to fit about 150 minutes into a real week.
 
+If you want the numbers first, use the free [Zone 2 heart rate calculator](https://www.yourlongevityscore.com/zone-2-heart-rate-calculator). Enter your age, and add resting heart rate or a known max if you have them.
+
 ## What Zone 2 Actually Is
 
 Zone 2 is a training label, not a medical diagnosis. It is aerobic work that is real, but still under control. Breathing is deeper than at rest, heart rate is up, and you could keep going for a long time. You can still speak in full sentences, even if you would rather not sing.
@@ -36,7 +38,7 @@ Heart-rate math can give you a starting range. It cannot tell you your exact zon
 
 The familiar estimate for maximum heart rate is **220 minus age**. A better-studied formula from Tanaka, Monahan, and Seals (*Journal of the American College of Cardiology*, 2001) is **208 minus 0.7 times age**. That paper found that 220 minus age tends to underestimate maximum heart rate in older adults. Both formulas are averages. Two healthy 60-year-olds can have maximum heart rates that differ by 10 beats per minute or more.
 
-A common coaching range for zone 2 is about **60 to 70 percent of estimated maximum heart rate**. Treat that as a map, not a law.
+A common coaching range for zone 2 is about **60 to 70 percent of estimated maximum heart rate**. Treat that as a map, not a law. The [Zone 2 heart rate calculator](https://www.yourlongevityscore.com/zone-2-heart-rate-calculator) runs that math, plus Karvonen when you enter a resting heart rate, and a MAF-style 180-minus-age reference.
 
 Example for a 60-year-old:
 
@@ -99,6 +101,6 @@ Stop and get medical help for chest pain, severe shortness of breath, a new raci
 
 Zone 2 is steady, conversational aerobic work. After 50, it is one of the most practical ways to protect VO2 max and collect the 150 weekly minutes the federal guidelines recommend. Find it with the talk test, use formulas as a rough map, and treat a watch as a helper.
 
-When you want a number to go with the habit, estimate your fitness with the [VO2 Max estimator](https://www.yourlongevityscore.com/vo2-estimator), then see how your broader habits add up on the [Longevity Score Calculator](https://www.yourlongevityscore.com/).
+When you want a number to go with the habit, estimate your zone 2 heart rate with the [Zone 2 heart rate calculator](https://www.yourlongevityscore.com/zone-2-heart-rate-calculator), check fitness with the [VO2 Max estimator](https://www.yourlongevityscore.com/vo2-estimator), then see how your broader habits add up on the [Longevity Score Calculator](https://www.yourlongevityscore.com/).
 
 *Medical disclaimer: This article is for educational purposes only and isn't medical advice. Talk with your doctor before starting a new exercise program, especially if you have heart disease, chest pain, uncontrolled blood pressure, joint problems, or other health conditions.*

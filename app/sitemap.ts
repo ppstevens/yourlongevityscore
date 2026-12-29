@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const guides = [
     "/vo2-estimator",
+    "/zone-2-heart-rate-calculator",
     "/vo2-max-longevity",
     "/improve-vo2-max-after-50",
     "/improve-biological-age",
@@ -19,7 +20,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const trust = ["/about", "/articles", "/privacy", "/terms", "/contact"];
 
-  const featured = new Set<string>(["/vo2-estimator", ...ARTICLES.map((article) => `/${article.slug}`)]);
+  const featured = new Set<string>([
+    "/vo2-estimator",
+    "/zone-2-heart-rate-calculator",
+    ...ARTICLES.map((article) => `/${article.slug}`),
+  ]);
 
   return [
     {
