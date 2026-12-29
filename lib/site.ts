@@ -5,7 +5,7 @@ export const ADSENSE_PUBLISHER_ID = "ca-pub-3402607606226196";
 export const CONTACT_EMAIL = "info@yourlongevityscore.com";
 
 export const SOCIAL_LINKS = [
-  { label: "Facebook", href: "https://facebook.com/yourlongevityscore" },
+  { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61591156899506" },
   { label: "Instagram", href: "https://instagram.com/yourlongevityscore" },
   { label: "X", href: "https://x.com/longevityscore" },
   { label: "YouTube", href: "https://www.youtube.com/@YourLongevityScore" },
